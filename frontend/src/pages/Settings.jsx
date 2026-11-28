@@ -426,32 +426,37 @@ const Settings = ({ onLogout }) => {
                     </div>
 
                     <div className="divide-y divide-gray-100 dark:divide-gray-700">
-                        {/* Ukuran Teks Materi */}
-                        <div className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div className="flex items-center gap-3.5">
-                                <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300">
-                                    <Type size={20} />
+                        {/* Ukuran Teks */}
+                        <div className="p-5 sm:px-6 space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="flex items-center gap-3.5">
+                                    <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300">
+                                        <Type size={20} />
+                                    </div>
+                                    <div>
+                                        <p className="font-semibold text-gray-900 dark:text-white">{t('font_size_label')}</p>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">{t('font_size_desc')}</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p className="font-semibold text-gray-900 dark:text-white">{t('font_size_label')}</p>
-                                    <p className="text-xs text-gray-500 dark:text-gray-400">{t('font_size_desc')}</p>
+                                <div className="flex bg-gray-100 dark:bg-gray-700 rounded-xl p-1 self-start sm:self-auto">
+                                    {fontOptions.map((opt) => (
+                                        <button
+                                            key={opt.key}
+                                            type="button"
+                                            onClick={() => handlePrefChange({ fontSize: opt.key })}
+                                            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                                                preferences.fontSize === opt.key
+                                                    ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-sm'
+                                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                                            }`}
+                                        >
+                                            {opt.label}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
-                            <div className="flex bg-gray-100 dark:bg-gray-700 rounded-xl p-1 self-start sm:self-auto">
-                                {fontOptions.map((opt) => (
-                                    <button
-                                        key={opt.key}
-                                        type="button"
-                                        onClick={() => handlePrefChange({ fontSize: opt.key })}
-                                        className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                                            preferences.fontSize === opt.key
-                                                ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-sm'
-                                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-                                        }`}
-                                    >
-                                        {opt.label}
-                                    </button>
-                                ))}
+                            <div className="px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200/80 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-300">
+                                {t('font_preview_text')}
                             </div>
                         </div>
 

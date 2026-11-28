@@ -240,8 +240,9 @@ export const translations = {
     // --- Reading & Focus Accessibility ---
     reading_accessibility_title: "Kenyamanan Baca & Fokus",
     reading_accessibility_desc: "Sesuaikan ukuran teks materi dan intensitas animasi agar nyaman belajar.",
-    font_size_label: "Ukuran Teks Materi",
-    font_size_desc: "Berlaku saat membaca modul dan kuis di kelas.",
+    font_size_label: "Ukuran Huruf / Teks",
+    font_size_desc: "Mengatur skala ukuran teks pada tampilan web dan materi belajar.",
+    font_preview_text: "Pratinjau: Ukuran teks ini langsung menyesuaikan pilihanmu.",
     font_small: "Kecil",
     font_normal: "Normal",
     font_large: "Besar",
@@ -617,8 +618,9 @@ export const translations = {
     // --- Reading & Focus Accessibility ---
     reading_accessibility_title: "Reading Comfort & Focus",
     reading_accessibility_desc: "Adjust lesson text size and motion intensity for comfortable studying.",
-    font_size_label: "Lesson Text Size",
-    font_size_desc: "Applies while reading modules and quizzes in courses.",
+    font_size_label: "Text & Font Size",
+    font_size_desc: "Adjust text scaling across the web interface and course lessons.",
+    font_preview_text: "Preview: Text size updates immediately across the app.",
     font_small: "Small",
     font_normal: "Normal",
     font_large: "Large",

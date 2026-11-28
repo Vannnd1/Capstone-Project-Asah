@@ -31,16 +31,12 @@ const CourseDetail = () => {
     const fontSize = preferences?.fontSize || 'normal';
     const readingTextClass =
         fontSize === 'large'
-            ? 'text-base md:text-lg leading-relaxed'
-            : fontSize === 'small'
-                ? 'text-xs leading-relaxed'
-                : 'text-sm leading-relaxed';
+            ? 'text-base leading-relaxed'
+            : 'text-sm leading-relaxed';
     const readingSubTextClass =
         fontSize === 'large'
-            ? 'text-sm md:text-base'
-            : fontSize === 'small'
-                ? 'text-[11px]'
-                : 'text-xs';
+            ? 'text-sm leading-relaxed'
+            : 'text-xs leading-relaxed';
 
     // Cari data kelas & modul materi (Bilingual)
     const rawCourse = mockJourneys.find(c => c.id === courseId);
@@ -275,7 +271,7 @@ const CourseDetail = () => {
 
                                         {/* Soal Kuis Simulasi */}
                                         <div className="bg-white dark:bg-gray-700/60 p-5 rounded-xl border border-gray-200 dark:border-gray-600 mt-4 space-y-3">
-                                            <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                                            <p className={`font-semibold text-gray-800 dark:text-gray-200 ${readingTextClass}`}>
                                                 {t('quiz_question_label')}
                                             </p>
                                             <div className="space-y-2 pt-2">
@@ -305,7 +301,7 @@ const CourseDetail = () => {
                                                                     .catch(() => {});
                                                             }
                                                         }}
-                                                        className={`w-full text-left p-3 rounded-lg text-xs md:text-sm transition border ${
+                                                        className={`w-full text-left p-3 rounded-lg transition border ${readingSubTextClass} ${
                                                             selectedQuizOption === idx
                                                                 ? idx === 0
                                                                     ? 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-semibold'
