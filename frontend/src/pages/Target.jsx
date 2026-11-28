@@ -6,7 +6,7 @@ import HeaderAvatar from '../components/HeaderAvatar';
 const Target = ({ onLogout }) => { 
     const { t } = useApp();
     return (
-        <div className="max-w-2xl mx-auto animate-in fade-in duration-500 pb-10">
+        <div className="max-w-4xl mx-auto animate-in fade-in duration-500 pb-10">
             
             {/* 1. GUNAKAN HEADER AVATAR YANG MENAMPILKAN DROPDOWN */}
             <HeaderAvatar onLogout={onLogout}>

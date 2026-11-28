@@ -107,7 +107,7 @@ const Dashboard = ({ onLogout }) => {
       </header>
 
       {/* --- TOP BANNER GRID: LEARNING STYLE & LEARNING TARGET --- */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Card 1: Gaya Belajar */}
         {telemetry && (
           <div className="p-5 rounded-2xl border bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/20 dark:to-teal-950/20 border-emerald-200 dark:border-emerald-800 flex items-center gap-4 shadow-sm">
@@ -186,7 +186,7 @@ const Dashboard = ({ onLogout }) => {
       </div>
 
       {/* --- STATISTIC CARDS --- */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {/* Card Target Hari Ini */}
         <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center gap-4 transition hover:shadow-md hover:-translate-y-1">
           <div className="p-4 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0">

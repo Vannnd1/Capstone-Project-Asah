@@ -209,7 +209,7 @@ const Settings = ({ onLogout }) => {
     ];
 
     return (
-        <div className="space-y-6 animate-in fade-in duration-500 pb-12">
+        <div className="max-w-5xl mx-auto space-y-6 animate-in fade-in duration-500 pb-12">
             <HeaderAvatar onLogout={onLogout}>
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -223,7 +223,7 @@ const Settings = ({ onLogout }) => {
             {/* Feedback Banner */}
             {statusBanner.text && (
                 <div
-                    className={`max-w-4xl px-4 py-3 rounded-xl border flex items-center gap-2.5 text-sm font-medium ${
+                    className={`px-4 py-3 rounded-xl border flex items-center gap-2.5 text-sm font-medium ${
                         statusBanner.type === 'error'
                             ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800'
                             : 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
@@ -238,7 +238,7 @@ const Settings = ({ onLogout }) => {
                 </div>
             )}
 
-            <div className="max-w-4xl space-y-6">
+            <div className="space-y-6">
                 {/* 1. AKUN & KEAMANAN */}
                 <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
                     <div className="p-4 sm:px-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-900/40 flex items-center justify-between gap-2">

@@ -41,8 +41,8 @@ const Layout = ({ children }) => {
       </div>
 
       {/* 3. KONTEN UTAMA */}
-      {/* md:ml-64 memberikan margin kiri di Desktop agar tidak tertutup sidebar */}
-      <main className="flex-1 w-full md:ml-64 transition-all duration-300">
+      {/* md:pl-64 memberi ruang sidebar di Desktop tanpa menyebabkan overflow horizontal saat zoom */}
+      <main className="flex-1 min-w-0 md:pl-64 transition-all duration-300">
         
         {/* HEADER MOBILE (Hanya muncul di HP) */}
         <div className="md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 sticky top-0 z-20 flex justify-between items-center">
@@ -53,7 +53,7 @@ const Layout = ({ children }) => {
         </div>
 
         {/* ISI HALAMAN (Dashboard, dll) */}
-        <div className="p-4 md:p-8">
+        <div className="p-4 md:p-8 max-w-7xl mx-auto w-full">
           {children}
         </div>
       </main>

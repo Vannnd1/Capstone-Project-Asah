@@ -70,7 +70,7 @@ const LandingPage = () => {
       </nav>
 
       {/* 2. Hero Content */}
-      <header className="flex-1 flex flex-col justify-center items-center text-center px-6 pt-32 pb-20">
+      <header className="flex flex-col justify-center items-center text-center px-6 pt-36 pb-20">
         <div className="max-w-3xl mx-auto">
           <div className="inline-block px-4 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-semibold mb-6 border border-blue-100 dark:border-blue-800">
             {t("landing_badge")}
@@ -79,18 +79,16 @@ const LandingPage = () => {
             {t("landing_hero_title_1")}
             <span className="text-blue-600 dark:text-blue-400">{t("landing_hero_title_2")}</span>
           </h1>
-          <p className="text-lg text-gray-500 dark:text-gray-400 mb-10">
+          <p className="text-lg text-gray-500 dark:text-gray-400 mb-4">
             {t("landing_hero_desc")}
           </p>
-
-          <div className="h-4"></div>
         </div>
       </header>
 
       {/* 3. Bagian Fitur */}
       <section
         id="features"
-        className="py-20 bg-gray-50 dark:bg-gray-800/50 border-t border-b border-gray-100 dark:border-gray-800 transition-colors"
+        className="flex-1 py-20 bg-gray-50 dark:bg-gray-800/50 border-t border-b border-gray-100 dark:border-gray-800 transition-colors flex items-center"
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">{t("landing_features_title")}</h2>
