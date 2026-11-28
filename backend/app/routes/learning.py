@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.database import get_db
@@ -48,6 +48,7 @@ def get_skill_map(
 @router.get("/insight", response_model=InsightResponse)
 def get_insight(
     lang: str = Query("id", pattern="^(id|en)$"),
+    tone: Optional[str] = Query(None, pattern="^(supportive|strict|concise)$"),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
@@ -55,7 +56,7 @@ def get_insight(
     telemetry = calculate_user_telemetry(activities)
     target = getattr(current_user, "learning_target", None) or "fokus"
     skill_map = calculate_skill_map(activities, target=target, lang=lang)
-    new_insight = generate_ai_insight(current_user, telemetry, skill_map=skill_map, lang=lang)
+    new_insight = generate_ai_insight(current_user, telemetry, skill_map=skill_map, lang=lang, tone=tone)
 
     # Persist insight to DB
     db_insight = Insight(
@@ -201,3 +202,18 @@ def update_target(
     db.commit()
     db.refresh(current_user)
     return {"status": "success", "learning_target": current_user.learning_target}
+
+
+@router.delete("/progress")
+def reset_learning_progress(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    deleted_activities = db.query(Activity).filter(Activity.user_id == current_user.id).delete(synchronize_session=False)
+    deleted_insights = db.query(Insight).filter(Insight.user_id == current_user.id).delete(synchronize_session=False)
+    db.commit()
+    return {
+        "status": "reset",
+        "deleted_activities": deleted_activities,
+        "deleted_insights": deleted_insights,
+    }

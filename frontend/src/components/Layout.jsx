@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Navbar from './Navbar'; // Panggil Navbar yang sudah kita edit tadi
+import StudyReminderWatcher from './StudyReminderWatcher';
 import { useApp } from '../context/AppContext';
 
 const Layout = ({ children }) => {
@@ -56,6 +57,8 @@ const Layout = ({ children }) => {
           {children}
         </div>
       </main>
+
+      <StudyReminderWatcher />
     </div>
   );
 };

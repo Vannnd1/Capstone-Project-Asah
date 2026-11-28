@@ -6,11 +6,13 @@ import React, {
   useCallback,
 } from "react";
 import * as api from "../services/ApiService";
+import { useApp } from "./AppContext";
 
 // Create context
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
+  const { syncPreferencesFromBackend } = useApp();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -35,6 +37,9 @@ export const AuthProvider = ({ children }) => {
             localStorage.setItem("userName", currentUser.display_name || currentUser.username || "");
             localStorage.setItem("userEmail", currentUser.email || "");
             localStorage.setItem("userAvatarPath", currentUser.image_path || "");
+            if (currentUser.preferences) {
+              syncPreferencesFromBackend(currentUser.preferences);
+            }
           }
         } else {
           setUser(null);
@@ -64,6 +69,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const data = await api.login(username, password);
       setUser(data.user);
+      if (data.user?.preferences) {
+        syncPreferencesFromBackend(data.user.preferences);
+      }
       return data;
     } catch (err) {
       setError(err.message);
@@ -71,7 +79,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [syncPreferencesFromBackend]);
 
   // Register function
   const register = useCallback(async (userData) => {
@@ -80,6 +88,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const data = await api.register(userData);
       setUser(data.user);
+      if (data.user?.preferences) {
+        syncPreferencesFromBackend(data.user.preferences);
+      }
       return data;
     } catch (err) {
       setError(err.message);
@@ -87,7 +98,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [syncPreferencesFromBackend]);
 
   // Logout function
   const logout = useCallback(async () => {
@@ -118,6 +129,20 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  // Change password function
+  const changePassword = useCallback(async (currentPassword, newPassword) => {
+    setError(null);
+    return api.changePassword(currentPassword, newPassword);
+  }, []);
+
+  // Delete account permanently
+  const deleteAccount = useCallback(async (password) => {
+    setError(null);
+    const result = await api.deleteAccount(password);
+    setUser(null);
+    return result;
+  }, []);
+
   // Clear error
   const clearError = useCallback(() => {
     setError(null);
@@ -132,6 +157,8 @@ export const AuthProvider = ({ children }) => {
     register,
     logout,
     updateProfile,
+    changePassword,
+    deleteAccount,
     clearError,
   };
 

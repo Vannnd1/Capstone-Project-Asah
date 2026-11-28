@@ -12,6 +12,7 @@ import { useApp } from "./AppContext";
 import {
   syncCompletedModulesFromActivities,
   getCompletedModules,
+  clearCompletedModules,
 } from "../services/courseProgressService";
 import { mockJourneys, mockTutorials } from "../mockData";
 
@@ -184,7 +185,8 @@ const buildClientSkillMapFallback = (activities = [], target = "fokus", lang = "
 
 export const LearningProvider = ({ children }) => {
   const { isAuthenticated, user } = useAuth();
-  const { language } = useApp();
+  const { language, preferences } = useApp();
+  const aiTone = preferences?.aiTone || "supportive";
 
   // Learning target state
   const [learningTarget, setLearningTargetState] = useState(
@@ -270,10 +272,10 @@ export const LearningProvider = ({ children }) => {
   );
 
   // Fetch AI insight
-  const fetchInsight = useCallback(async () => {
+  const fetchInsight = useCallback(async (overrideTone = null) => {
     if (!isAuthenticated) return null;
     try {
-      const data = await api.getInsight(language);
+      const data = await api.getInsight(language, overrideTone || aiTone);
       setInsight(data);
       return data;
     } catch (err) {
@@ -281,7 +283,7 @@ export const LearningProvider = ({ children }) => {
       setError(err.message);
       return null;
     }
-  }, [isAuthenticated, language]);
+  }, [isAuthenticated, language, aiTone]);
 
   // Fetch recommendations
   const fetchRecommendations = useCallback(
@@ -386,6 +388,13 @@ export const LearningProvider = ({ children }) => {
     }
   }, [language]);
 
+  // Refresh AI insight when AI Coach tone changes
+  useEffect(() => {
+    if (isAuthenticated && user && hasLoadedOnceRef.current) {
+      fetchInsight(aiTone);
+    }
+  }, [aiTone]);
+
   // Listen to module completions & quiz submissions so AI Insight & Skill Map stay live
   useEffect(() => {
     if (!isAuthenticated || !user) return undefined;
@@ -427,6 +436,18 @@ export const LearningProvider = ({ children }) => {
     isAchieved: todayDone >= targetConfig.modulesPerDay,
     remaining: Math.max(targetConfig.modulesPerDay - todayDone, 0),
   };
+
+  // Reset all learning progress for current user
+  const resetProgress = useCallback(async () => {
+    if (!isAuthenticated) return;
+    try {
+      await api.resetLearningProgress();
+    } catch (err) {
+      console.warn("API resetLearningProgress fallback ke lokal:", err);
+    }
+    clearCompletedModules(user?.id);
+    await fetchAllData({ silent: true });
+  }, [isAuthenticated, user?.id, fetchAllData]);
 
   // Clear error
   const clearError = useCallback(() => {
@@ -488,6 +509,7 @@ export const LearningProvider = ({ children }) => {
     logActivity,
     fetchAllData,
     saveLearningTarget,
+    resetProgress,
     clearError,
 
     // Helpers

@@ -146,9 +146,11 @@ export const getSkillMap = async (lang = 'id') => {
 /**
  * Get AI-generated insight for current user
  * @param {string} lang - 'id' | 'en'
+ * @param {string|null} tone - 'supportive' | 'strict' | 'concise'
  */
-export const getInsight = async (lang = 'id') => {
-    return apiRequest(`/api/learning/insight?lang=${lang}`, { method: 'GET' });
+export const getInsight = async (lang = 'id', tone = null) => {
+    const toneQuery = tone ? `&tone=${encodeURIComponent(tone)}` : '';
+    return apiRequest(`/api/learning/insight?lang=${lang}${toneQuery}`, { method: 'GET' });
 };
 
 /**
@@ -288,6 +290,66 @@ export const updateUserProfile = async (dataOrUserId, name, avatar, email) => {
         if (updated.image_path) localStorage.setItem('userAvatarPath', updated.image_path);
         return updated;
     }
+};
+
+// === PREFERENCES, SECURITY & DATA PRIVACY API ===
+
+/**
+ * Update user learning & accessibility preferences
+ */
+export const updateUserPreferences = async (preferencesPayload) => {
+    const data = await apiRequest('/auth/preferences', {
+        method: 'PUT',
+        body: JSON.stringify(preferencesPayload),
+    });
+    if (data) {
+        localStorage.setItem('user', JSON.stringify(data));
+    }
+    return data;
+};
+
+/**
+ * Change current user's password
+ */
+export const changePassword = async (currentPassword, newPassword) => {
+    return apiRequest('/auth/password', {
+        method: 'PUT',
+        body: JSON.stringify({
+            current_password: currentPassword,
+            new_password: newPassword,
+        }),
+    });
+};
+
+/**
+ * Reset all learning activities & insights for current user
+ */
+export const resetLearningProgress = async () => {
+    return apiRequest('/api/learning/progress', {
+        method: 'DELETE',
+    });
+};
+
+/**
+ * Permanently delete current user account after password confirmation
+ */
+export const deleteAccount = async (password) => {
+    const activeId = localStorage.getItem('userId');
+    const data = await apiRequest('/auth/account', {
+        method: 'DELETE',
+        body: JSON.stringify({ password }),
+    });
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('user');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userAvatarPath');
+    localStorage.removeItem('user_target');
+    if (activeId) {
+        localStorage.removeItem(`user_completed_modules_${activeId}`);
+    }
+    return data;
 };
 
 // === UTILITY EXPORTS ===

@@ -102,6 +102,20 @@ export const toggleModuleCompleted = async (moduleId, journeyId) => {
 };
 
 /**
+ * Hapus cache modul selesai untuk akun aktif (mis. saat reset progres)
+ */
+export const clearCompletedModules = (userId) => {
+    try {
+        localStorage.removeItem(getStorageKey(userId));
+    } catch (e) {
+        console.warn('Gagal menghapus cache progres modul:', e);
+    }
+    window.dispatchEvent(new CustomEvent('course-progress-synced', {
+        detail: { completedIds: [] }
+    }));
+};
+
+/**
  * Hitung statistik progres suatu kelas berdasarkan modul yang selesai
  */
 export const getJourneyProgress = (journeyId) => {

@@ -27,3 +27,13 @@ html body {
 div[class*="inset-0"] > svg {
   display: none !important;
 }
+
+/* 5. Mode Fokus / Kurangi Animasi (Reduced Motion) */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

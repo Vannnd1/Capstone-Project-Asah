@@ -14,12 +14,17 @@ Base.metadata.create_all(bind=engine)
 
 def ensure_schema_migrations():
     from sqlalchemy import text
-    try:
-        with engine.connect() as conn:
-            conn.execute(text("ALTER TABLE users ADD COLUMN learning_target VARCHAR(20) DEFAULT 'fokus'"))
-            conn.commit()
-    except Exception:
-        pass
+    alter_statements = [
+        "ALTER TABLE users ADD COLUMN learning_target VARCHAR(20) DEFAULT 'fokus'",
+        "ALTER TABLE users ADD COLUMN preferences_json TEXT",
+    ]
+    for stmt in alter_statements:
+        try:
+            with engine.connect() as conn:
+                conn.execute(text(stmt))
+                conn.commit()
+        except Exception:
+            pass
 
 ensure_schema_migrations()
 

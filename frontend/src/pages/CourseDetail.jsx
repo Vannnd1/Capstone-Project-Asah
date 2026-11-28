@@ -25,8 +25,22 @@ import { useApp } from '../context/AppContext';
 const CourseDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { t, language } = useApp();
+    const { t, language, preferences } = useApp();
     const courseId = parseInt(id);
+
+    const fontSize = preferences?.fontSize || 'normal';
+    const readingTextClass =
+        fontSize === 'large'
+            ? 'text-base md:text-lg leading-relaxed'
+            : fontSize === 'small'
+                ? 'text-xs leading-relaxed'
+                : 'text-sm leading-relaxed';
+    const readingSubTextClass =
+        fontSize === 'large'
+            ? 'text-sm md:text-base'
+            : fontSize === 'small'
+                ? 'text-[11px]'
+                : 'text-xs';
 
     // Cari data kelas & modul materi (Bilingual)
     const rawCourse = mockJourneys.find(c => c.id === courseId);
@@ -42,6 +56,13 @@ const CourseDetail = () => {
     const [quizAnswered, setQuizAnswered] = useState(false);
     const loggedViewsRef = useRef(new Set());
     const loggedSubmitsRef = useRef(new Set());
+    const autoNextTimerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (autoNextTimerRef.current) clearTimeout(autoNextTimerRef.current);
+        };
+    }, []);
 
     const activeModule = modules.find(m => m.id === activeModuleId) || modules[0] || null;
 
@@ -70,6 +91,10 @@ const CourseDetail = () => {
 
     // Catat aktivitas 'view' (sekali per modul per sesi) & reset quiz state ketika berpindah modul
     useEffect(() => {
+        if (autoNextTimerRef.current) {
+            clearTimeout(autoNextTimerRef.current);
+            autoNextTimerRef.current = null;
+        }
         setSelectedQuizOption(null);
         setQuizAnswered(false);
 
@@ -124,6 +149,12 @@ const CourseDetail = () => {
             setTimeout(() => {
                 setToastMsg('');
             }, 3500);
+            if (preferences?.autoNextModule && nextModule) {
+                if (autoNextTimerRef.current) clearTimeout(autoNextTimerRef.current);
+                autoNextTimerRef.current = setTimeout(() => {
+                    setActiveModuleId(nextModule.id);
+                }, 900);
+            }
         } else {
             setToastMsg(t('module_toast_incomplete'));
             setTimeout(() => {
@@ -330,11 +361,11 @@ const CourseDetail = () => {
                                         </span>
                                     </div>
 
-                                    <div className="prose dark:prose-invert max-w-none text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                                    <div className={`prose dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 ${readingTextClass}`}>
                                         <p>{activeModule.content}</p>
                                         <div className="bg-gray-50 dark:bg-gray-900/60 p-4 rounded-xl border border-gray-200 dark:border-gray-700 mt-4">
                                             <h4 className="font-bold text-xs uppercase tracking-wider text-gray-500 mb-2">{t('core_learning_points')}</h4>
-                                            <ul className="list-disc list-inside space-y-1 text-xs text-gray-600 dark:text-gray-400">
+                                            <ul className={`list-disc list-inside space-y-1 text-gray-600 dark:text-gray-400 ${readingSubTextClass}`}>
                                                 <li>{t('point_1')}</li>
                                                 <li>{t('point_2')}</li>
                                                 <li>{t('point_3')}</li>
